@@ -143,7 +143,7 @@ async function startShow() {
     el('welcome').hidden = true;
     el('intro').hidden = false;
     const video = el('introVideo');
-    video.src = 'video/intro.mp4';
+    video.src = 'intro.mp4';
 
     // Both requests start directly from the Start Show click.
     // If full screen is denied, the show can still run in a window.
