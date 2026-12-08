@@ -10,6 +10,53 @@ const questionBank = {
     { question: "Turn kiss gear bag", answer: "Turkish kebab" },
     { question: "Are win cat wait torse", answer: "I wink at waiters" },
 	{ question: "Cran deaf door dough ", answer: "Grand Theft Auto" },
+	{ question: "Stab arcs calf free", answer: "Starbucks Coffee" },
+{ question: "Burr ache in bed", answer: "Breaking Bad" },
+{ question: "Crip torque come and see", answer: "Cryptocurrency" },
+{ question: "Am i a zump rhyme", answer: "Amazon Prime" },
+{ question: "Fight dinny mo", answer: "Finding Nemo" },
+{ question: "Fay guy dee", answer: "Fake ID" },
+{ question: "Hap pulp hay", answer: "Apple Pay" },
+{ question: "Coo cheep hearse", answer: "Gucci purse" },
+{ question: "An gover fooled", answer: "Hangover food" },
+{ question: "This imp tons", answer: "The Simpsons" },
+{ question: "Spar the mayne", answer: "Spider-Man" },
+{ question: "Mar fall yoo knee first", answer: "Marvel Universe" },
+{ question: "Lams begin he", answer: "Lamborghini" },
+{ question: "Tight antic", answer: "Titanic" },
+{ question: "Sore neck duh itch hog", answer: "Sonic the Hedgehog" },
+{ question: "Ide on the stand", answer: "I don’t understand" },
+{ question: "Can seagull chore", answer: "Cancel culture" },
+{ question: "Spun cheap hob skep ants", answer: "SpongeBob SquarePants" },
+{ question: "Birds Iye here", answer: "Buzz Lightyear" },
+{ question: "Lee owed hiccup rio", answer: "Leo DICaprio" },
+{ question: "Tea wok kin ted", answer: "The Walking Dead" },
+{ question: "Co hawk hole law", answer: "Coca-Cola" },
+{ question: "Yeah gabons", answer: "Jagerbombs" },
+{ question: "Fear far whirled cub", answer: "FIFA World Cup" },
+{ question: "Wall tear why it", answer: "Walter White" },
+{ question: "Four tin eye bad dull paws", answer: "Fortnite battle pass" },
+{ question: "Mar bor reff dinks", answer: "My breath stinks" },
+{ question: "Your row fish on sunk aunt est", answer: "Eurovision Song Contest" },
+{ question: "Aye torque dew rink moo fizz", answer: "I talk during movies" },
+{ question: "Curl snide doubt", answer: "Girls night out" },
+{ question: "Loo your feet on", answer: "Louis Vuitton" },
+{ question: "Fawn tass see for bowl", answer: "Fantasy football" },
+{ question: "D yell limp pig aims", answer: "The Olympic Games" },
+{ question: "Pep smacks", answer: "Pepsi Max" },
+{ question: "Armour nid he yot", answer: "I’m an Idiot" },
+{ question: "Stir rain jar fins", answer: "Stranger Things" },
+
+
+
+
+
+
+
+
+
+
+	
     ],
 };
 
