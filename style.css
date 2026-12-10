@@ -1,0 +1,320 @@
+/* Apply consistent sizing to all elements. */
+* {
+    box-sizing: border-box;
+}
+
+/* Set the background, font and full-screen layout. */
+body {
+    margin: 0;
+    background: radial-gradient(circle at top, #263b83, #10162f);
+    color: white;
+    font-family: Arial, sans-serif;
+    height: 100vh;
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* Centre the question in the available playing area. */
+#game {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 6vw;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Original title styling. Hidden by the override below. */
+#title {
+    position: absolute;
+    top: 4%;
+    font-size: clamp(24px, 4vw, 64px);
+    font-weight: bold;
+    color: white;
+}
+
+/* Original counter styling. Hidden by the override below. */
+#counter {
+    position: absolute;
+    top: 17%;
+    font-size: clamp(16px, 2vw, 30px);
+    color: #b8c9ff;
+}
+
+/* Set the question size and smooth movement. */
+#question {
+    font-size: clamp(24px, 5.5vw, 90px);
+    margin: 0;
+    transition: transform .5s;
+    max-width: 100%;
+}
+
+/* Move the question upward when revealing the answer. */
+#game.revealed #question {
+    transform: translateY(-12vh);
+}
+
+/* Position the answer panel below the screen initially. */
+#answerPanel {
+    position: absolute;
+    bottom: 4%;
+    width: 84%;
+    background: #ffda70;
+    color: #17203e;
+    padding: clamp(10px, 2vh, 25px);
+    border-radius: 25px;
+    font-size: clamp(14px, 2vw, 30px);
+    transform: translateY(150vh);
+    transition: transform .65s ease-out;
+}
+
+/* Slide the answer panel into view. */
+#answerPanel.show {
+    transform: translateY(0);
+}
+
+/* Set the answer text size. */
+#answer {
+    font-size: clamp(28px, 6vw, 90px);
+    margin: 5px;
+}
+
+/* Position the presenter controls at the bottom. */
+footer {
+    flex-shrink: 0;
+    padding: 15px;
+    background: #090d1c;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    z-index: 1;
+}
+
+/* Style the control buttons. */
+button {
+    background: #29365c;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #4160a0;
+}
+
+button:first-child {
+    background: #ffda70;
+    color: #17203e;
+}
+
+button:disabled {
+    opacity: .45;
+    cursor: default;
+}
+
+/* Adjust the layout for shorter screens. */
+@media (max-height: 500px) {
+    #question {
+        font-size: clamp(20px, 5vh, 45px);
+    }
+    #title {
+        font-size: 5vh;
+    }
+    #counter {
+        font-size: 3vh;
+    }
+    #answer {
+        font-size: 6vh;
+    }
+    footer {
+        padding: 5px;
+    }
+    button {
+        padding: 8px 12px;
+    }
+}
+
+/* Hide the game title and question counter. */
+#title,
+#counter {
+    display: none;
+}
+
+/* Category selection screen. */
+[hidden] {
+    display: none !important;
+}
+#menu {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: safe center;
+    padding: 24px;
+    gap: 24px;
+    text-align: center;
+}
+#menu h1 {
+    font-size: clamp(28px, 5vw, 65px);
+    color: #ffda70;
+    margin: 0;
+}
+.categories {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    width: min(85vw, 850px);
+}
+.categories button {
+    font-size: clamp(20px, 4vw, 48px);
+    padding: clamp(18px, 5vh, 55px) 8px;
+    background: #29365c;
+    color: white;
+    border: 2px solid #7184bb;
+    border-radius: 18px;
+}
+.categories button:hover, .categories button:focus-visible {
+    background: #ffda70;
+    color: #17203e;
+}
+#controls button:first-child {
+    background: #29365c;
+    color: white;
+}
+#controls #reveal {
+    background: #ffda70;
+    color: #17203e;
+}
+
+/* Start screen and full-screen video introduction. */
+
+#welcome {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    gap: 20px;
+
+    /* Set welcome screen background to black */
+    background-color: #000000;
+}
+#welcome h1 {
+    color: #ffda70;
+    font-size: clamp(40px, 9vw, 120px);
+    margin: 0;
+}
+#welcome button {
+    background: #ffda70;
+    color: #17203e;
+    font-size: clamp(20px, 3vw, 44px);
+    font-weight: bold;
+    padding: 20px 40px;
+}
+#intro {
+    position: fixed;
+    inset: 0;
+    background: black;
+}
+#introVideo {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* Shared countdown, visible on the menu and question screen. */
+#roundTimer {
+    position: fixed;
+    top: 16px;
+    right: 20px;
+    z-index: 5;
+    border: 2px solid currentColor;
+    border-radius: 12px;
+    padding: 8px 16px;
+    background: #10162f;
+    color: #4ade80;
+    font-size: clamp(24px, 4vw, 54px);
+    font-weight: bold;
+    font-variant-numeric: tabular-nums;
+}
+#roundTimer.warning { color: #ffda70; }
+#roundTimer.urgent { color: #f87171; }
+#menu { padding-top: max(90px, 12vh); }
+#timeUp {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    gap: 20px;
+}
+#timeUp h1 {
+    color: #f87171;
+    font-size: clamp(40px, 10vw, 140px);
+    margin: 0;
+    animation: time-up-in .35s ease-out;
+}
+#timeUp p { font-size: clamp(18px, 3vw, 36px); margin: 0; }
+#timeUp button {
+    background: #ffda70;
+    color: #17203e;
+    font-size: clamp(20px, 3vw, 40px);
+    padding: 18px 36px;
+}
+@keyframes time-up-in {
+    from { opacity: 0; transform: scale(.8); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* Centre the third category button */
+
+.categories button:last-child:nth-child(3) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc((100% - 18px) / 2);
+}
+
+
+/* Temporary hint panel, below the centred question. */
+#hintPanel {
+    position: absolute;
+    bottom: 4%;
+    width: 84%;
+    padding: clamp(8px, 1.5vh, 20px);
+    background: #29365c;
+    border: 2px solid #ffda70;
+    border-radius: 18px;
+    color: white;
+    max-height: 28%;
+    overflow: auto;
+}
+#hintPanel span {
+    color: #ffda70;
+    font-weight: bold;
+    font-size: clamp(12px, 1.5vw, 24px);
+}
+#hintText {
+    margin: 6px 0 0;
+    font-size: clamp(18px, 3vw, 48px);
+}
+/* Give long questions extra room while a hint is visible. */
+#game:has(#hintPanel:not([hidden])) #question {
+    transform: translateY(-8vh);
+}
+#controls #hintButton {
+    border: 1px solid #ffda70;
+}
