@@ -46,6 +46,45 @@ const questionBank = {
 { question: "Pep smacks", answer: "Pepsi Max" },
 { question: "Armour nid he yot", answer: "I’m an Idiot" },
 { question: "Stir rain jar fins", answer: "Stranger Things" },
+{ question: "Us noran dee nye et", answer: "I snore and deny it" },
+{ question: "My kim hows", answer: "Mickey Mouse" },
+{ question: "Or nice esh", answer: "All night sesh" },
+{ question: "Thick hard asians", answer: "The Kardashians" },
+{ question: "Blaze stash hun", answer: "PlayStation" },
+{ question: "Hi half aloe why q", answer: "I have a low IQ" },
+{ question: "Us noran dee nye et", answer: "I snore and deny it" },
+{ question: "pine all arga", answer: "Pint of lager" },
+{ question: "Health is press lee", answer: "Elvis Presley" },
+{ question: "Leon hell essy", answer: "Lionel Messi" },
+{ question: "Migged on nulls", answer: "McDonalds" },
+{ question: "Sweak an a line", answer: "Sweet Caroline" },
+{ question: "War men sure gah", answer: "Watermelon Sugar" },
+{ question: "Knit end owes wedge", answer: "Nintendo Switch" },
+{ question: "My cool shack sun", answer: "Michael Jackson" },
+{ question: "Dough your serve arch", answer: "Dior Sauvage" },
+{ question: "My cat eye sun", answer: "Mike Tyson" },
+{ question: "Tail horse whiffed ", answer: "Taylor Swift" },
+{ question: "Win sand fang off", answer: "Vincent Van Gogh" },
+{ question: "Eye gear meep halls", answer: "Ikea meatballs" },
+{ question: "Look this guy war car", answer: "Luke Skywalker" },
+{ question: "Bly din lites", answer: "Blinding Lights" },
+{ question: "He hay sup ports", answer: "EA Sports" },
+{ question: "Us stil woe tell cham poo", answer: "I steal hotel shampoo" },
+{ question: "Hunt gerg rames", answer: "Hunger Games" },
+{ question: "Fans seed res bar tee", answer: "Fancy dress party" },
+{ question: "Hint stun raw men", answer: "Instant ramen" },
+{ question: "Are far tinella vaytaws", answer: "I fart in elevators" },
+
+
+
+
+
+
+
+
+
+
+
 
 
 
