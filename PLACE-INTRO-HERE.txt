@@ -1,2 +1,0 @@
-Place your MP4 video in this folder and name it intro.mp4.
-If no video is present, the game opens the menu automatically.
