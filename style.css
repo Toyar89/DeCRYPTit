@@ -318,3 +318,34 @@ button:disabled {
 #controls #hintButton {
     border: 1px solid #ffda70;
 }
+
+/* Password form on the black welcome screen. */
+#passwordForm {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+    width: min(85vw, 360px);
+}
+#passwordForm label {
+    font-size: 18px;
+}
+#gamePassword {
+    width: 100%;
+    padding: 14px;
+    font: inherit;
+    font-size: 20px;
+    color: white;
+    background: #191919;
+    border: 1px solid #888;
+    border-radius: 8px;
+    text-align: center;
+}
+#welcome #passwordForm button {
+    font-size: 22px;
+    padding: 14px 20px;
+}
+#passwordError {
+    color: #f87171;
+    margin: 0;
+}
