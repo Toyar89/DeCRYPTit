@@ -276,7 +276,7 @@ button:disabled {
     padding: 18px 36px;
 }
 @keyframes time-up-in {
-    from { opacity: 0; transform: scale(.8); }
+    from { opacity: 0; transform: scale(1); }
     to { opacity: 1; transform: scale(1); }
 }
 
@@ -349,3 +349,57 @@ button:disabled {
     color: #f87171;
     margin: 0;
 }
+
+
+/* Permanent top-left exit button. */
+#exitGame {
+    position: fixed;
+    top: 16px;
+    left: 20px;
+    z-index: 6;
+    background: #29365c;
+    color: white;
+    border: 1px solid #7184bb;
+}
+#exitGame:hover, #exitGame:focus-visible {
+    background: #f87171;
+    color: #17203e;
+}
+
+/* Confirmation dialog stays above the game in full screen. */
+#exitConfirm {
+    width: min(90vw, 460px);
+    border: 2px solid #7184bb;
+    border-radius: 18px;
+    background: #10162f;
+    color: white;
+    padding: 24px;
+    text-align: center;
+}
+#exitConfirm::backdrop { background: rgba(0, 0, 0, .72); }
+#exitConfirm h2 { color: #ffda70; margin-top: 0; }
+.exitActions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+#cancelExit { background: #29365c; color: white; }
+#confirmExit { background: #f87171; color: #17203e; }
+
+/* Closing video and built-in backup credits. */
+#outro {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    background: black;
+}
+#outroVideo { width: 100%; height: 100%; object-fit: contain; }
+#outroFallback {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 24px;
+}
+#outroFallback h1 { color: #ffda70; font-size: clamp(36px, 8vw, 110px); margin: 0; }
+#outroFallback h2 { font-size: clamp(24px, 4vw, 60px); }
+#outroFallback p { font-size: clamp(20px, 3vw, 44px); }
+body.show-ended { background: white; }

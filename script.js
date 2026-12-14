@@ -7,6 +7,15 @@ const el = id => document.getElementById(id);
 // This is a casual access gate, not secure authentication.
 const GAME_PASSWORD = "decrypt";
 let unlocked = false;
+let showEnding = false;
+let outroFinished = false;
+let outroTimeout = null;
+
+// Fallback credits duration if outro.mp4 is missing or cannot play.
+const FALLBACK_CREDITS_MS = 5000;
+// Maximum wait for video to start or resume if it stalls.
+const OUTRO_LOAD_TIMEOUT_MS = 8000;
+let buzzer = null;
 
 // Check the password and launch directly from the form submission.
 el('passwordForm').addEventListener('submit', event => {
@@ -66,7 +75,7 @@ function updateTimer(seconds) {
 
 // Use a fixed deadline so switching categories never pauses the clock.
 function checkTime() {
-    if (roundFinished) return false;
+    if (showEnding || roundFinished) return false;
     if (deadline === null) return true;
     const remaining = Math.max(0, Math.ceil((deadline - performance.now()) / 1000));
     updateTimer(remaining);
@@ -78,13 +87,14 @@ function checkTime() {
 }
 
 function startTimer() {
-    if (deadline !== null || roundFinished) return;
+    if (showEnding || deadline !== null || roundFinished) return;
     deadline = performance.now() + ROUND_SECONDS * 1000;
     updateTimer(ROUND_SECONDS);
     timerInterval = setInterval(checkTime, 100);
 }
 
 function endRound() {
+    if (showEnding || roundFinished) return;
     clearInterval(timerInterval);
     timerInterval = null;
     roundFinished = true;
@@ -95,11 +105,17 @@ function endRound() {
     el('controls').hidden = true;
     el('timeUp').hidden = false;
     el('timeUp').querySelector('button').focus();
+
+    // Play the Time's Up sound once when the round ends.
+    buzzer = buzzer || el('timesUpSound') || new Audio('timesup.mp3');
+    buzzer.currentTime = 0;
+    buzzer.volume = 0.8;
+    buzzer.play().catch(error => console.warn('Time’s Up sound could not play:', error));
 }
 
 // Only this action resets the countdown and question history.
 function nextPlayer() {
-    if (!roundFinished) return;
+    if (showEnding || !roundFinished) return;
     clearInterval(timerInterval);
     timerInterval = null;
     deadline = null;
@@ -187,6 +203,7 @@ function showMenu() {
     el('game').hidden = true;
     el('controls').hidden = true;
     el('menu').hidden = false;
+    el('exitGame').hidden = false;
 }
 
 // Enter full screen once, then play the introduction.
@@ -211,7 +228,7 @@ async function startShow() {
 
 // Show the menu when the video ends or cannot be played.
 function finishIntro() {
-    if (el('intro').hidden) return;
+    if (showEnding || el('intro').hidden) return;
     el('introVideo').pause();
     el('intro').hidden = true;
     showMenu();
@@ -229,3 +246,88 @@ document.addEventListener('keydown', event => {
         event.preventDefault(); nextQuestion();
     }
 });
+
+
+// Ask before ending the entire show. Cancel leaves the round running.
+el('exitGame').addEventListener('click', () => {
+    if (!showEnding && !el('exitConfirm').open) el('exitConfirm').showModal();
+});
+el('cancelExit').addEventListener('click', () => el('exitConfirm').close());
+el('confirmExit').addEventListener('click', endShow);
+
+function endShow() {
+    if (showEnding) return;
+    showEnding = true;
+    el('exitConfirm').close();
+
+    // Stop the countdown, hints, gameplay and any active sound.
+    clearInterval(timerInterval);
+    timerInterval = null;
+    deadline = null;
+    roundFinished = true;
+    hideAnswer();
+    selectedCategory = null;
+    categoryProgress.clear();
+    if (buzzer) {
+        buzzer.pause();
+        buzzer.currentTime = 0;
+    }
+    el('introVideo').pause();
+    for (const id of ['welcome', 'intro', 'menu', 'game', 'controls',
+        'timeUp', 'roundTimer', 'exitGame']) {
+        el(id).hidden = true;
+    }
+
+    // Play the credits directly from the confirmation click.
+    const video = el('outroVideo');
+    el('outro').hidden = false;
+    el('outroFallback').hidden = false;
+    video.hidden = true;
+    if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
+        document.documentElement.requestFullscreen().catch(() => {});
+    }
+    video.src = 'outro.mp4';
+    watchOutro();
+    video.play().catch(showFallbackCredits);
+}
+
+function watchOutro() {
+    clearTimeout(outroTimeout);
+    outroTimeout = setTimeout(showFallbackCredits, OUTRO_LOAD_TIMEOUT_MS);
+}
+
+let fallbackActive = false;
+function showFallbackCredits() {
+    if (!showEnding || outroFinished || fallbackActive) return;
+    fallbackActive = true;
+    clearTimeout(outroTimeout);
+    el('outroVideo').pause();
+    el('outroVideo').hidden = true;
+    el('outroFallback').hidden = false;
+    outroTimeout = setTimeout(finishOutro, FALLBACK_CREDITS_MS);
+}
+
+el('outroVideo').addEventListener('playing', () => {
+    if (!showEnding || outroFinished || fallbackActive) return;
+    clearTimeout(outroTimeout);
+    el('outroVideo').hidden = false;
+    el('outroFallback').hidden = true;
+});
+el('outroVideo').addEventListener('waiting', () => {
+    if (showEnding && !outroFinished && !fallbackActive) watchOutro();
+});
+el('outroVideo').addEventListener('error', showFallbackCredits);
+el('outroVideo').addEventListener('ended', finishOutro);
+
+// Return to a blank browser page. Reload to require the password again.
+function finishOutro() {
+    if (!showEnding || outroFinished) return;
+    outroFinished = true;
+    clearTimeout(outroTimeout);
+    el('outroVideo').pause();
+    el('outro').hidden = true;
+    document.body.classList.add('show-ended');
+    if (document.fullscreenElement && document.exitFullscreen) {
+        document.exitFullscreen().catch(() => {});
+    }
+}

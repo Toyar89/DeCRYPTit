@@ -30,6 +30,27 @@
 
 </section>
 
+<!-- Permanent exit control, visible during gameplay only. -->
+<button id="exitGame" type="button" hidden>Exit Game</button>
+<dialog id="exitConfirm" aria-labelledby="exitHeading">
+    <h2 id="exitHeading">End the game?</h2>
+    <p>This will end the entire show and play the closing credits.</p>
+    <div class="exitActions">
+        <button id="cancelExit" type="button" autofocus>Cancel</button>
+        <button id="confirmExit" type="button">Exit Game</button>
+    </div>
+</dialog>
+
+<!-- Closing credits: add outro.mp4 alongside intro.mp4. -->
+<section id="outro" hidden>
+    <video id="outroVideo" playsinline preload="none" hidden></video>
+    <div id="outroFallback">
+        <h1>DeCRYPT it</h1>
+        <h2>THANKS FOR PLAYING</h2>
+        <p>KS MEDIA</p>
+    </div>
+</section>
+
 <!-- One shared countdown for the menu and every category. -->
 <div id="roundTimer" hidden role="timer" aria-label="Time remaining">01:00</div>
 <section id="timeUp" hidden>
