@@ -5,6 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>DeCRYPT it</title>
 <link rel="stylesheet" href="style.css">
+<style>
+/* How to Play: full-screen rules overlay, without leaving the game. */
+#howToPlayButton { background: #29365c; color: #ffda70; border: 2px solid #7184bb; font-size: clamp(18px, 2vw, 30px); }
+#howToPlayButton:focus-visible, #closeRules:focus-visible { outline: 3px solid white; outline-offset: 4px; }
+#rulesPage { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; border: 0; padding: 0; background: #10162f; color: white; overflow: auto; }
+#rulesPage::backdrop { background: #10162f; }
+.rulesInner { max-width: 1100px; margin: auto; padding: clamp(16px, 3vw, 48px); font-size: clamp(16px, 1.65vw, 26px); line-height: 1.35; }
+.rulesHeader { position: sticky; top: 0; background: #10162f; display: flex; align-items: center; justify-content: space-between; gap: 15px; padding: 10px 0; }
+.rulesHeader h1 { color: #ffda70; font-size: clamp(25px, 3vw, 48px); margin: 0; }
+#closeRules { background: #ffda70; color: #17203e; font-size: clamp(16px, 1.6vw, 24px); }
+.rulesInner ol { padding-left: 1.6em; margin: 12px 0 20px; }
+.rulesInner li { margin-bottom: .45em; padding-left: .25em; }
+.rulesTips { border: 1px solid #7184bb; background: #29365c; border-radius: 12px; padding: 14px 20px; }
+.rulesTips h2 { color: #ffda70; margin: 0 0 8px; font-size: 1.15em; }
+.rulesTips p { margin: 5px 0; }
+.rulesReady { color: #ffda70; font-weight: bold; text-align: center; }
+</style>
 </head>
 <body>
 <!-- Password screen supplies the browser's required user interaction. -->
@@ -34,7 +51,7 @@
 <button id="exitGame" type="button" hidden>Exit Game</button>
 <dialog id="exitConfirm" aria-labelledby="exitHeading">
     <h2 id="exitHeading">End the game?</h2>
-    <p>Are you sure?</p>
+    <p>This will end the entire show and play the closing credits.</p>
     <div class="exitActions">
         <button id="cancelExit" type="button" autofocus>Cancel</button>
         <button id="confirmExit" type="button">Exit Game</button>
@@ -48,7 +65,6 @@
         <h1>DeCRYPT it</h1>
         <h2>THANKS FOR PLAYING</h2>
         <p>KS MEDIA</p>
-	    <h3>Created by Kev Shirreffs</h3>
     </div>
 </section>
 
@@ -65,7 +81,34 @@
     <button onclick="startCategory('UK Culture')">UK Culture</button>
     <button onclick="startCategory('Adult')">Adult</button>
 </div>
+    <button id="howToPlayButton" type="button">How to Play</button>
 </section>
+<!-- Rules page: opens over the menu and preserves full screen. -->
+<dialog id="rulesPage" aria-labelledby="rulesHeading">
+    <div class="rulesInner">
+        <header class="rulesHeader">
+            <h1 id="rulesHeading">HOW TO PLAY</h1>
+            <button id="closeRules" type="button" autofocus>Close</button>
+        </header>
+        <ol>
+            <li>Decide who will play first</li>
+            <li>Players choose a subject from the category page</li>
+            <li>The player then tries to decrypt the first code shown within 60 seconds</li>
+            <li>If they succeed they win 1 point and can return to the main category screen to choose another subject</li>
+            <li>They then continue to play with the timer reset to 60 seconds</li>
+            <li>If they get stuck on a code they can either choose to be shown a hint or say pass to move on to the next question while the timer keeps running</li>
+            <li>They will earn one point for every code they decrypt until the timer runs out</li>
+            <li>It is then the turn of the next player</li>
+            <li>The first player to reach 20 points wins the game</li>
+        </ol>
+        <section class="rulesTips">
+            <h2>TOP TIPS</h2>
+            <p>SAY THE CODED PHRASE OUT LOUD &amp; FAST</p>
+            <p>REPEAT THE PHRASE MULTIPLE TIMES IN QUICK SUCCESSION</p>
+        </section>
+        <p class="rulesReady">YOU ARE NOW READY TO PLAY DeCRYPTit</p>
+    </div>
+</dialog>
 <main id="game" hidden>
 <div id="title">DeCRYPT it</div>
 <div id="counter"></div>
@@ -87,5 +130,33 @@
 </footer>
 <script src="questions.js"></script>
 <script src="script.js"></script>
+<script>
+// Open and close the rules without navigating or restarting the game.
+(() => {
+    const menu = document.getElementById('menu');
+    const rules = document.getElementById('rulesPage');
+    const open = document.getElementById('howToPlayButton');
+    const close = document.getElementById('closeRules');
+    open.addEventListener('click', () => {
+        if (!menu.hidden && !rules.open) {
+            rules.showModal();
+            rules.scrollTop = 0;
+            close.focus();
+        }
+    });
+    close.addEventListener('click', () => rules.close());
+    rules.addEventListener('close', () => {
+        if (!menu.hidden) open.focus();
+    });
+    // If the countdown expires while reading, reveal the Time Up screen.
+    new MutationObserver(() => {
+        if (menu.hidden && rules.open) {
+            rules.close();
+            const timeUp = document.getElementById('timeUp');
+            if (!timeUp.hidden) timeUp.querySelector('button').focus();
+        }
+    }).observe(menu, { attributes: true, attributeFilter: ['hidden'] });
+})();
+</script>
 </body>
 </html>
