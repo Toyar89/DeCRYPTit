@@ -109,7 +109,7 @@ function endRound() {
     // Play the Time's Up sound once when the round ends.
     buzzer = buzzer || el('timesUpSound') || new Audio('timesup.mp3');
     buzzer.currentTime = 0;
-    buzzer.volume = 0.8;
+    buzzer.volume = 1.5;
     buzzer.play().catch(error => console.warn('Time’s Up sound could not play:', error));
 }
 
